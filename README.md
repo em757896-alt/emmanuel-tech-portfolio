@@ -41,7 +41,7 @@ software** with the source for every project:
 |---|---------|-------|------|--------|
 | 1 | **Elevate Media University** | Next.js 16, TypeScript, Supabase, Auth.js, Tailwind | [elevate-media-dun.vercel.app](https://elevate-media-dun.vercel.app) | [code](projects/websites/elevate-media-university) |
 | 2 | **Civic Compliance System** | PHP, MySQL, Bootstrap, jQuery, Chart.js | [civiccompliancehub.gt.tc](https://civiccompliancehub.gt.tc) | [code](projects/websites/civic-compliance-system) |
-| 3 | **Student Management System** | PHP, MySQL, Three.js | [studentmanagement.gt.tc](https://studentmanagement.gt.tc) | [code](projects/websites/student-management-system) |
+| 3 | **VANTEX POS / Legacy Student Management (archived)** | PHP, MySQL, Three.js | [studentmanagement.gt.tc](https://studentmanagement.gt.tc) | [code](projects/websites/vantex-pos) |
 | 4 | **TrackSpend Native** | Kotlin, Jetpack Compose, Supabase | [trackspend.vercel.app](https://trackspend-jade.vercel.app) | [code](projects/applications/mobile%20apps/trackspend-native) |
 
 ---
@@ -87,7 +87,7 @@ reporting, and structured analytics for administrators.
 | **Bot Protection** | Cloudflare Turnstile on register and sign-in, server-side verification |
 | **Security** | No committed credentials — secrets load from a git-ignored `config/local.php` |
 
-## 3. Student Management System
+## 3. VANTEX POS / Legacy Student Management (archived)
 
 > **PHP · MySQL · Three.js**
 
@@ -95,7 +95,7 @@ A standalone student management platform featuring an interactive 3D campus, liv
 a digital library, and a full admin dashboard — produced under the Elevate Media Productions banner.
 
 - **Live:** https://studentmanagement.gt.tc
-- **Source:** [`projects/websites/student-management-system`](projects/websites/student-management-system)
+- **Source:** [`projects/websites/vantex-pos`](projects/websites/vantex-pos)
 
 ## 4. TrackSpend — Native Expense Tracker
 

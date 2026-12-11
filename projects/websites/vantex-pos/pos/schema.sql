@@ -1,9 +1,9 @@
--- Elevate Retail POS — MySQL/MariaDB schema
+-- VANTEX POS — MySQL/MariaDB schema
 -- Import into the database created in InfinityFree phpMyAdmin.
 -- This schema is intentionally separate from the retired student-management schema.
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS=0;
-DROP TABLE IF EXISTS audit_logs, sale_items, sales, purchase_items, purchases, stock_movements, products, categories, suppliers, users, store_settings;
+DROP TABLE IF EXISTS audit_logs, sale_items, sales, purchase_items, purchases, stock_movements, products, categories, suppliers, customers, expenses, users, store_settings;
 SET FOREIGN_KEY_CHECKS=1;
 
 CREATE TABLE users (
@@ -99,16 +99,20 @@ CREATE TABLE sales (
  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
  receipt_no VARCHAR(40) NOT NULL UNIQUE,
  cashier_id INT UNSIGNED NULL,
+ customer_id INT UNSIGNED NULL,
  subtotal DECIMAL(12,2) NOT NULL,
  discount DECIMAL(12,2) NOT NULL DEFAULT 0,
  tax DECIMAL(12,2) NOT NULL DEFAULT 0,
  total DECIMAL(12,2) NOT NULL,
  amount_paid DECIMAL(12,2) NOT NULL,
  change_due DECIMAL(12,2) NOT NULL DEFAULT 0,
- payment_method ENUM('cash','card','mobile_money','other') NOT NULL DEFAULT 'cash',
+ payment_method ENUM('cash','card','mobile_money','bank_transfer','other') NOT NULL DEFAULT 'cash',
+ payment_reference VARCHAR(100) NULL,
+ notes VARCHAR(255) NULL,
  status ENUM('completed','voided','refunded') NOT NULL DEFAULT 'completed',
  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
  FOREIGN KEY(cashier_id) REFERENCES users(id) ON DELETE SET NULL,
+ FOREIGN KEY(customer_id) REFERENCES customers(id) ON DELETE SET NULL,
  INDEX idx_sales_date(created_at), INDEX idx_sales_status(status)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -126,12 +130,34 @@ CREATE TABLE sale_items (
  FOREIGN KEY(product_id) REFERENCES products(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+CREATE TABLE customers (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ name VARCHAR(160) NOT NULL,
+ phone VARCHAR(40) NULL,
+ email VARCHAR(160) NULL,
+ notes VARCHAR(255) NULL,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE expenses (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ title VARCHAR(160) NOT NULL,
+ category VARCHAR(100) NULL,
+ amount DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+ expense_date DATE NOT NULL,
+ notes VARCHAR(255) NULL,
+ created_by INT UNSIGNED NULL,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY(created_by) REFERENCES users(id) ON DELETE SET NULL,
+ INDEX idx_expenses_date(expense_date)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 CREATE TABLE store_settings (
  setting_key VARCHAR(80) PRIMARY KEY,
  setting_value VARCHAR(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 INSERT INTO store_settings(setting_key,setting_value) VALUES
-('store_name','Elevate Retail Demo Store'),('currency','KES'),('tax_rate','0');
+('store_name','VANTEX Demo Store'),('currency','KES'),('tax_rate','16'),('receipt_footer','Thank you for shopping with us.');
 
 CREATE TABLE audit_logs (
  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
