@@ -1,0 +1,14 @@
+Options -MultiViews
+RewriteEngine On
+RewriteBase /pos/
+
+# Keep existing files/directories
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Keep PHP API and PHP endpoints
+RewriteRule ^api/ - [L]
+
+# SPA fallback
+RewriteRule ^ index.html [L]

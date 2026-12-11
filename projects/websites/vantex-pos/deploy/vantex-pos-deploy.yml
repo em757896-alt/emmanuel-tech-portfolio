@@ -1,0 +1,46 @@
+name: VANTEX POS Build and Deploy
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'projects/websites/vantex-pos/**'
+      - '.github/workflows/vantex-pos-deploy.yml'
+  workflow_dispatch:
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/websites/vantex-pos/app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: projects/websites/vantex-pos/app/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - name: Prepare deploy package
+        run: |
+          rm -rf ../deploy
+          mkdir -p ../deploy/pos
+          cp -r ../pos/. ../deploy/pos/
+          cp -r build/. ../deploy/pos/
+          rm -f ../deploy/pos/db.php
+          rm -f ../deploy/pos/.env
+      - name: Deploy to InfinityFree via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: projects/websites/vantex-pos/deploy/
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          dangerous-clean-slate: false
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            **/db.php
+            **/.env
